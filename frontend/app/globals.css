@@ -1,0 +1,625 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VYOMA — DESIGN SYSTEM
+   Midnight Sovereignty (dark) & Golden Dawn (light)
+   ============================================================ */
+
+/* ---------- DARK MODE TOKENS (default) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #020408;
+  --bg-2: #060C15;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-active: rgba(59, 130, 246, 0.55);
+  --accent: #2563EB;
+  --accent-2: #3B82F6;
+  --accent-glow: rgba(37, 99, 235, 0.40);
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --gold: #C9A84C;
+  --green: #22C55E;
+  --txt-1: #EEF2FF;
+  --txt-2: #7B90BB;
+  --txt-3: #2A3A55;
+  --sep: rgba(255, 255, 255, 0.055);
+  --orb-color: rgba(37, 99, 235, 0.20);
+  --orb-color-2: rgba(99, 102, 241, 0.10);
+  --nav-bg: rgba(2, 4, 8, 0.70);
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --search-bg: rgba(4, 8, 18, 0.75);
+  --dot-color: rgba(255, 255, 255, 0.05);
+  --step-num-color: #101E35;
+  --footer-bg: #010306;
+  --card-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+  --hero-bg-word-color: rgba(255, 255, 255, 0.02);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ---------- LIGHT MODE TOKENS ---------- */
+[data-theme="light"] {
+  --bg: #FDFAF4;
+  --bg-2: #F5EDE0;
+  --surface: rgba(255, 248, 230, 0.78);
+  --surface-hover: rgba(255, 248, 230, 0.96);
+  --border: rgba(180, 120, 50, 0.14);
+  --border-active: rgba(217, 119, 6, 0.48);
+  --accent: #D97706;
+  --accent-2: #F59E0B;
+  --accent-glow: rgba(217, 119, 6, 0.22);
+  --accent-soft: rgba(217, 119, 6, 0.09);
+  --gold: #92400E;
+  --green: #15803D;
+  --txt-1: #1A0F04;
+  --txt-2: #7A5C3A;
+  --txt-3: #C8A87E;
+  --sep: rgba(180, 120, 50, 0.11);
+  --orb-color: rgba(255, 153, 51, 0.14);
+  --orb-color-2: rgba(19, 136, 8, 0.07);
+  --nav-bg: rgba(253, 250, 244, 0.85);
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --search-bg: rgba(255, 252, 242, 0.90);
+  --dot-color: rgba(180, 120, 50, 0.07);
+  --step-num-color: #EDE0CF;
+  --footer-bg: #100A04;
+  --card-shadow: 0 16px 48px rgba(130, 85, 25, 0.10);
+  --hero-bg-word-color: rgba(0, 0, 0, 0.03);
+}
+
+/* ---------- RESETS & BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt-1);
+  font-family: var(--font-dm-sans, 'DM Sans', system-ui, sans-serif);
+  min-height: 100vh;
+  transition: background 0.7s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+/* ---------- FOCUS RINGS ---------- */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.reveal-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- DOT GRID ---------- */
+.dot-grid {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.7s;
+}
+
+/* ---------- AMBIENT ORBS ---------- */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  z-index: 0;
+  transition: background 0.8s;
+}
+
+.orb-1 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--orb-color), transparent 70%);
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: orb1Dark 16s ease-in-out alternate infinite;
+  filter: blur(60px);
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--orb-color-2), transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation: orb2Dark 20s ease-in-out alternate infinite;
+  filter: blur(60px);
+}
+
+[data-theme="light"] .orb-1 {
+  width: 700px;
+  height: 700px;
+  top: -150px;
+  left: -150px;
+  transform: none;
+  animation: orb1Light 18s ease-in-out alternate infinite;
+  filter: blur(80px);
+}
+
+[data-theme="light"] .orb-2 {
+  width: 350px;
+  height: 350px;
+  bottom: -100px;
+  right: -100px;
+  animation: orb2Light 22s ease-in-out alternate infinite;
+  filter: blur(60px);
+}
+
+/* ---------- GRAIN NOISE (dark only) ---------- */
+.grain-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.7s;
+}
+
+[data-theme="light"] .grain-noise {
+  opacity: 0;
+}
+
+/* ---------- FLAG RIBBON (light only) ---------- */
+.flag-ribbon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: repeating-linear-gradient(115deg,
+      transparent 0px,
+      transparent 160px,
+      rgba(255, 153, 51, 0.04) 160px,
+      rgba(255, 153, 51, 0.04) 200px,
+      rgba(255, 255, 255, 0.05) 200px,
+      rgba(255, 255, 255, 0.05) 240px,
+      rgba(19, 136, 8, 0.04) 240px,
+      rgba(19, 136, 8, 0.04) 280px,
+      transparent 280px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+[data-theme="light"] .flag-ribbon {
+  opacity: 1;
+}
+
+/* ---------- INDIA BADGE (dark only) ---------- */
+.india-badge {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+[data-theme="light"] .india-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- NAV ---------- */
+.vyoma-nav {
+  background: var(--nav-bg);
+  border-color: var(--sep);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition: background 0.7s, border-color 0.5s, backdrop-filter 0.5s;
+}
+
+.vyoma-nav.scrolled {
+  background: rgba(2, 4, 8, 0.9);
+  backdrop-filter: blur(40px) saturate(200%);
+}
+
+[data-theme="light"] .vyoma-nav {
+  background: var(--nav-bg);
+}
+
+[data-theme="light"] .vyoma-nav.scrolled {
+  background: rgba(253, 250, 244, 0.95);
+}
+
+/* ---------- SHARED GLASS ---------- */
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: background 0.7s, border-color 0.5s, box-shadow 0.5s;
+}
+
+.glass-panel:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-active);
+}
+
+.vyoma-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--card-shadow);
+  transition: background 0.7s, border-color 0.5s, box-shadow 0.5s, transform 0.32s var(--ease-spring);
+}
+
+.vyoma-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-active);
+}
+
+/* ---------- SKIP LINK ---------- */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+/* ---------- SECTION DIVIDER ---------- */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sep), transparent);
+  margin: 0 40px;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chakraRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chakraRotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb1Dark {
+  0% {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(calc(-50% + 80px), 60px) scale(1.08);
+  }
+
+  100% {
+    transform: translate(calc(-50% - 40px), 30px) scale(0.95);
+  }
+}
+
+@keyframes orb2Dark {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-60px, -40px) scale(1.12);
+  }
+}
+
+@keyframes orb1Light {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(40px, 50px) scale(1.06);
+  }
+
+  100% {
+    transform: translate(-20px, 20px) scale(0.97);
+  }
+}
+
+@keyframes orb2Light {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-40px, -30px) scale(1.10);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scrollBob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes underlineSlide {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- ANIMATION UTILITIES ---------- */
+.anim-fade-up-1 {
+  animation: fadeUp 0.6s 0ms var(--ease-out) both;
+}
+
+.anim-fade-up-2 {
+  animation: fadeUp 0.6s 300ms var(--ease-out) both;
+}
+
+.anim-fade-up-3 {
+  animation: fadeUp 0.7s 400ms var(--ease-out) both;
+}
+
+.anim-fade-up-4 {
+  animation: fadeUp 0.7s 500ms var(--ease-out) both;
+}
+
+.anim-fade-up-5 {
+  animation: fadeUp 0.7s 600ms var(--ease-out) both;
+}
+
+.anim-fade-up-6 {
+  animation: fadeUp 0.7s 700ms var(--ease-out) both;
+}
+
+.anim-fade-up-7 {
+  animation: fadeUp 0.8s 900ms var(--ease-out) both;
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- GRADIENT TEXT ---------- */
+.gradient-text-dark {
+  background: linear-gradient(135deg, #60a5fa, #2563eb, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+  padding-right: 4px;
+}
+
+.gradient-text-light {
+  background: linear-gradient(135deg, #F59E0B, #D97706, #C2410C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+  display: inline;
+  padding-right: 6px;
+}
+
+/* Gradient text applied via data-theme */
+[data-theme="dark"] .hero-gradient-word {
+  background: linear-gradient(135deg, #60a5fa, #2563eb, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+  padding-right: 4px;
+  font-style: normal;
+}
+
+[data-theme="light"] .hero-gradient-word {
+  background: linear-gradient(135deg, #F59E0B, #D97706, #C2410C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+  display: inline;
+  padding-right: 6px;
+}
+
+/* ---------- RESPONSIVE HELPERS ---------- */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
+/* ---------- SCROLLBAR HIDE ---------- */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Toast slide-in */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+/* Card/result fade-up animation (used in flight search, bookings list) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SearchPanel fade-up (delay 0.7s to come after hero text) */
+.anim-fade-up-7 {
+  animation: fadeUp 0.7s 0.7s both;
+}

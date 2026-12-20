@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <defs>
+    <!-- Wing gradient: deep navy edge → electric blue center -->
+    <linearGradient id="wLn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#1A3A8C"/>
+      <stop offset="55%"  stop-color="#4A80FF"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+    <linearGradient id="wRn" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#1A3A8C"/>
+      <stop offset="55%"  stop-color="#4A80FF"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+    <!-- Deep dark background -->
+    <radialGradient id="bgn" cx="50%" cy="30%" r="65%">
+      <stop offset="0%"   stop-color="#0E1428"/>
+      <stop offset="100%" stop-color="#080D1A"/>
+    </radialGradient>
+    <!-- Subtle blue glow behind mark -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#4A80FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#4A80FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="560" height="220" rx="16" fill="url(#bgn)"/>
+
+  <!-- Soft glow behind the mark -->
+  <ellipse cx="280" cy="80" rx="140" ry="70" fill="url(#glow)"/>
+
+  <!-- Star field -->
+  <g fill="#A8C4FF" opacity="0.35">
+    <circle cx="55"  cy="28"  r="1.2"/>
+    <circle cx="120" cy="18"  r="0.9"/>
+    <circle cx="200" cy="22"  r="1.1"/>
+    <circle cx="360" cy="14"  r="0.9"/>
+    <circle cx="450" cy="26"  r="1.2"/>
+    <circle cx="510" cy="18"  r="0.9"/>
+    <circle cx="42"  cy="55"  r="0.8"/>
+    <circle cx="520" cy="50"  r="0.8"/>
+    <circle cx="90"  cy="40"  r="1"/>
+    <circle cx="478" cy="40"  r="1"/>
+    <circle cx="160" cy="32"  r="0.8"/>
+    <circle cx="410" cy="30"  r="0.9"/>
+  </g>
+
+  <!-- ——— ICON MARK ——— -->
+  <!-- Left wing -->
+  <path d="M 272,118
+           C 258,98  236,68  214,52
+           C 198,42  180,37  164,42
+           C 152,46  148,57  158,68
+           C 168,80  200,98  270,118 Z"
+        fill="url(#wLn)"/>
+
+  <!-- Right wing -->
+  <path d="M 288,118
+           C 302,98  324,68  346,52
+           C 362,42  380,37  396,42
+           C 408,46  412,57  402,68
+           C 392,80  360,98  290,118 Z"
+        fill="url(#wRn)"/>
+
+  <!-- Blue glint at wing center -->
+  <path d="M 280,118 L 284,110 L 280,104 L 276,110 Z" fill="#FFFFFF" opacity="0.5"/>
+
+  <!-- Fuselage line -->
+  <rect x="278.5" y="44" width="3" height="72" rx="1.5" fill="#4A80FF" opacity="0.22"/>
+
+  <!-- Apex star -->
+  <circle cx="280" cy="36" r="5.5" fill="#4A80FF"/>
+  <circle cx="280" cy="36" r="2.5" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Glow ring around star -->
+  <circle cx="280" cy="36" r="8"   fill="none" stroke="#4A80FF" stroke-width="1" opacity="0.25"/>
+
+  <!-- Star rays -->
+  <line x1="280" y1="24" x2="280" y2="29.5" stroke="#4A80FF" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+  <line x1="270" y1="27" x2="273" y2="31"   stroke="#4A80FF" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+  <line x1="290" y1="27" x2="287" y2="31"   stroke="#4A80FF" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- ——— WORDMARK ——— -->
+  <!-- Main: VYOMA in white serif -->
+  <text x="284"
+        y="158"
+        font-family="'Cormorant Garamond','Cormorant','Playfair Display','Book Antiqua',Georgia,serif"
+        font-size="48"
+        font-weight="700"
+        fill="#FFFFFF"
+        text-anchor="middle"
+        letter-spacing="10">VYOMA</text>
+
+  <!-- Rule -->
+  <line x1="196" y1="170" x2="370" y2="170" stroke="#4A80FF" stroke-width="0.6" opacity="0.5"/>
+  <path d="M 193,167 L 196,170 L 193,173" fill="none" stroke="#4A80FF" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+  <path d="M 373,167 L 370,170 L 373,173" fill="none" stroke="#4A80FF" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+
+  <!-- Devanagari in blue -->
+  <text x="281"
+        y="196"
+        font-family="'Noto Serif Devanagari','Hind','Kokila','Mangal','Arial Unicode MS',serif"
+        font-size="15"
+        font-weight="400"
+        fill="#4A80FF"
+        text-anchor="middle"
+        letter-spacing="4">व्योम</text>
+
+  <!-- Tagline in muted white -->
+  <text x="282"
+        y="213"
+        font-family="'Cormorant Garamond',Cormorant,Georgia,serif"
+        font-size="7.5"
+        font-weight="400"
+        fill="#FFFFFF"
+        text-anchor="middle"
+        letter-spacing="5.5"
+        opacity="0.28">PREMIUM AVIATION</text>
+</svg>

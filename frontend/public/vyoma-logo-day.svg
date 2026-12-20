@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <defs>
+    <!-- Wing gradient: deep amber edge → vivid orange center -->
+    <linearGradient id="wL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#C45A08"/>
+      <stop offset="60%"  stop-color="#E07820"/>
+      <stop offset="100%" stop-color="#F08C30"/>
+    </linearGradient>
+    <linearGradient id="wR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#C45A08"/>
+      <stop offset="60%"  stop-color="#E07820"/>
+      <stop offset="100%" stop-color="#F08C30"/>
+    </linearGradient>
+    <!-- Subtle warm background -->
+    <radialGradient id="bg" cx="50%" cy="30%" r="70%">
+      <stop offset="0%"   stop-color="#FDF6EE"/>
+      <stop offset="100%" stop-color="#F8EDE0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="560" height="220" rx="16" fill="url(#bg)"/>
+
+  <!-- ——— ICON MARK ——— -->
+  <!-- Left wing: bold swept aerospace triangle -->
+  <path d="M 272,118
+           C 258,98  236,68  214,52
+           C 198,42  180,37  164,42
+           C 152,46  148,57  158,68
+           C 168,80  200,98  270,118 Z"
+        fill="url(#wL)"/>
+
+  <!-- Right wing: mirror -->
+  <path d="M 288,118
+           C 302,98  324,68  346,52
+           C 362,42  380,37  396,42
+           C 408,46  412,57  402,68
+           C 392,80  360,98  290,118 Z"
+        fill="url(#wR)"/>
+
+  <!-- Center glint — small bright diamond where wings meet -->
+  <path d="M 280,118 L 284,110 L 280,104 L 276,110 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Fuselage line — thin needle suggesting the body of an aircraft -->
+  <rect x="278" y="44" width="4" height="72" rx="2" fill="#E07820" opacity="0.28"/>
+
+  <!-- Apex dot (star of the sky) -->
+  <circle cx="280" cy="36" r="5" fill="#E07820"/>
+  <circle cx="280" cy="36" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Short rays around apex dot -->
+  <line x1="280" y1="25" x2="280" y2="30" stroke="#E07820" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <line x1="271" y1="28" x2="274" y2="32" stroke="#E07820" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+  <line x1="289" y1="28" x2="286" y2="32" stroke="#E07820" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- ——— WORDMARK ——— -->
+  <!-- Main: VYOMA — Cormorant/Didone heavy display serif feel -->
+  <text x="284"
+        y="158"
+        font-family="'Cormorant Garamond','Cormorant','Playfair Display','Book Antiqua',Georgia,serif"
+        font-size="48"
+        font-weight="700"
+        fill="#1A0E04"
+        text-anchor="middle"
+        letter-spacing="10">VYOMA</text>
+
+  <!-- Thin rule beneath wordmark -->
+  <line x1="196" y1="170" x2="370" y2="170" stroke="#E07820" stroke-width="0.6" opacity="0.45"/>
+  <!-- Rule end carets -->
+  <path d="M 193,167 L 196,170 L 193,173" fill="none" stroke="#E07820" stroke-width="1" opacity="0.5" stroke-linecap="round"/>
+  <path d="M 373,167 L 370,170 L 373,173" fill="none" stroke="#E07820" stroke-width="1" opacity="0.5" stroke-linecap="round"/>
+
+  <!-- Devanagari — व्योम -->
+  <text x="281"
+        y="196"
+        font-family="'Noto Serif Devanagari','Hind','Kokila','Mangal','Arial Unicode MS',serif"
+        font-size="15"
+        font-weight="400"
+        fill="#E07820"
+        text-anchor="middle"
+        letter-spacing="4">व्योम</text>
+
+  <!-- Tagline -->
+  <text x="282"
+        y="213"
+        font-family="'Cormorant Garamond',Cormorant,Georgia,serif"
+        font-size="7.5"
+        font-weight="400"
+        fill="#1A0E04"
+        text-anchor="middle"
+        letter-spacing="5.5"
+        opacity="0.38">PREMIUM AVIATION</text>
+</svg>

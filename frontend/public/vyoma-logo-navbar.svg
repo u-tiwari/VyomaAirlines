@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 80" width="520" height="80">
+  <defs>
+    <!-- Day orange wing gradient -->
+    <linearGradient id="owL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C45A08"/>
+      <stop offset="100%" stop-color="#F08C30"/>
+    </linearGradient>
+    <linearGradient id="owR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#C45A08"/>
+      <stop offset="100%" stop-color="#F08C30"/>
+    </linearGradient>
+    <!-- Night blue wing gradient -->
+    <linearGradient id="nwL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A3A8C"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+    <linearGradient id="nwR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1A3A8C"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- === DAY NAVBAR LOGO (left) === -->
+  <!-- Wings day - scaled compact -->
+  <path d="M 47,46 C 43,39 36,28 29,22 C 24,18 18,16 13,18 C 9,20 8,25 12,30 C 16,35 26,41 46,46 Z"
+        fill="url(#owL)"/>
+  <path d="M 53,46 C 57,39 64,28 71,22 C 76,18 82,16 87,18 C 91,20 92,25 88,30 C 84,35 74,41 54,46 Z"
+        fill="url(#owR)"/>
+  <!-- Apex dot day -->
+  <circle cx="50" cy="14" r="3.5" fill="#E07820"/>
+  <circle cx="50" cy="14" r="1.5" fill="#FFF" opacity="0.6"/>
+  <!-- Fuselage day -->
+  <rect x="49" y="17" width="2" height="27" rx="1" fill="#E07820" opacity="0.2"/>
+  <!-- Wordmark day -->
+  <text x="104"
+        y="52"
+        font-family="'Cormorant Garamond','Cormorant','Playfair Display',Georgia,serif"
+        font-size="30"
+        font-weight="700"
+        fill="#1A0E04"
+        letter-spacing="5">VYOMA</text>
+  <text x="104"
+        y="67"
+        font-family="'Noto Serif Devanagari','Kokila','Mangal','Arial Unicode MS',serif"
+        font-size="9"
+        fill="#E07820"
+        letter-spacing="3">व्योम · PREMIUM AVIATION</text>
+
+  <!-- Divider -->
+  <line x1="258" y1="8" x2="258" y2="72" stroke="#CCCCCC" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- === NIGHT NAVBAR LOGO (right) === -->
+  <!-- Dark panel -->
+  <rect x="265" y="4" width="248" height="72" rx="10" fill="#080D1A"/>
+  <!-- Wings night -->
+  <path d="M 312,46 C 308,39 301,28 294,22 C 289,18 283,16 278,18 C 274,20 273,25 277,30 C 281,35 291,41 311,46 Z"
+        fill="url(#nwL)"/>
+  <path d="M 318,46 C 322,39 329,28 336,22 C 341,18 347,16 352,18 C 356,20 357,25 353,30 C 349,35 339,41 319,46 Z"
+        fill="url(#nwR)"/>
+  <!-- Apex dot night -->
+  <circle cx="315" cy="14" r="3.5" fill="#4A80FF"/>
+  <circle cx="315" cy="14" r="1.5" fill="#FFF" opacity="0.55"/>
+  <circle cx="315" cy="14" r="6" fill="none" stroke="#4A80FF" stroke-width="0.7" opacity="0.3"/>
+  <!-- Fuselage night -->
+  <rect x="314" y="17" width="2" height="27" rx="1" fill="#4A80FF" opacity="0.18"/>
+  <!-- Wordmark night -->
+  <text x="369"
+        y="52"
+        font-family="'Cormorant Garamond','Cormorant','Playfair Display',Georgia,serif"
+        font-size="30"
+        font-weight="700"
+        fill="#FFFFFF"
+        letter-spacing="5">VYOMA</text>
+  <text x="369"
+        y="67"
+        font-family="'Noto Serif Devanagari','Kokila','Mangal','Arial Unicode MS',serif"
+        font-size="9"
+        fill="#4A80FF"
+        letter-spacing="3">व्योम · PREMIUM AVIATION</text>
+</svg>

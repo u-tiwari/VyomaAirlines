@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="wL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A3A8C"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+    <linearGradient id="wR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1A3A8C"/>
+      <stop offset="100%" stop-color="#7AA4FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="64" height="64" rx="14" fill="#080D1A"/>
+  <!-- Glow -->
+  <ellipse cx="32" cy="32" rx="26" ry="20" fill="#4A80FF" opacity="0.10"/>
+  <!-- Left wing -->
+  <path d="M 31,37 C 28,32 22,24 17,19 C 13,16 9,14 6,16 C 4,18 4,22 7,26 C 10,30 19,35 31,37 Z" fill="url(#wL)"/>
+  <!-- Right wing -->
+  <path d="M 33,37 C 36,32 42,24 47,19 C 51,16 55,14 58,16 C 60,18 60,22 57,26 C 54,30 45,35 33,37 Z" fill="url(#wR)"/>
+  <!-- Apex dot -->
+  <circle cx="32" cy="13" r="3.5" fill="#4A80FF"/>
+  <circle cx="32" cy="13" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <!-- Fuselage -->
+  <rect x="31" y="16" width="2" height="19" rx="1" fill="#4A80FF" opacity="0.2"/>
+</svg>

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env
+.env.local
+.env.test
+.env.*.local
+!.env.example
+!.env.test.example
+
+# Logs & coverage
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+
+# Misc / IDE / OS
+*.pem
+*.zip
+.vercel
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
